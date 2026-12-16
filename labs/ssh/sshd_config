@@ -1,0 +1,12 @@
+Port 22
+PermitRootLogin no
+PasswordAuthentication yes
+KbdInteractiveAuthentication no
+UsePAM yes
+PubkeyAuthentication no
+AllowUsers labuser
+AllowTcpForwarding no
+X11Forwarding no
+PermitTunnel no
+MaxAuthTries 3
+LogLevel VERBOSE

@@ -1,0 +1,4 @@
+flask>=3.1,<4
+requests>=2,<3
+pyotp>=2.9,<3
+qrcode[pil]>=7,<9

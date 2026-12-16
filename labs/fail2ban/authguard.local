@@ -1,0 +1,15 @@
+[DEFAULT]
+backend = polling
+banaction = iptables-multiport
+bantime = 120
+findtime = 60
+maxretry = 2
+
+[sshd]
+enabled = false
+
+[authguard]
+enabled = true
+filter = nginx-limit-req
+logpath = /var/log/nginx/error.log
+port = 8080

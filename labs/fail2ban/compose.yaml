@@ -1,0 +1,17 @@
+services:
+  target:
+    build: .
+    cap_add:
+      - NET_ADMIN
+    networks:
+      - lab
+
+  tester:
+    build: .
+    command: ["sleep", "infinity"]
+    networks:
+      - lab
+
+networks:
+  lab:
+    internal: true

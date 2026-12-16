@@ -1,0 +1,28 @@
+--- a/app.py
++++ b/app.py
+@@ -0,0 +1,3 @@
++from log_analyzer import install_analyzer
++from mfa import verify_code
++import time
+@@ -5,0 +9 @@
++install_analyzer(app)
+@@ -32,3 +36,12 @@
+-        user["failed_attempts"] = 0
+-        log_event(f"SUCCESS login: {username}")
+-        return jsonify({"status": "success"}), 200
++        otp = data.get("otp", "")
++
++        if not otp:
++            log_event(f"MFA REQUIRED: {username}")
++            return jsonify({"status": "mfa_required"}), 202
++
++        if verify_code(otp):
++            user["failed_attempts"] = 0
++            log_event(f"SUCCESS login: {username}")
++            return jsonify({"status": "success"}), 200
++
++        log_event(f"MFA FAILED: {username}")
+@@ -42,0 +56,3 @@
++    delay = min(2 ** (user["failed_attempts"] - 1), 4)
++    log_event(f"PROGRESSIVE DELAY: {delay}s for {username}")
++    time.sleep(delay)

@@ -1,0 +1,8 @@
+--- a/app.py
++++ b/app.py
+@@ -0,0 +1 @@
++import time
+@@ -42,0 +44,3 @@
++    delay = min(2 ** (user["failed_attempts"] - 1), 4)
++    log_event(f"PROGRESSIVE DELAY: {delay}s for {username}")
++    time.sleep(delay)

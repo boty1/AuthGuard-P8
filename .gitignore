@@ -1,0 +1,17 @@
+runtime/
+venv/
+.venv/
+__pycache__/
+*.pyc
+*.log
+*.pid
+*.bak
+logs.txt
+mfa_state.json
+.google_authenticator
+security_events.jsonl
+hydra.restore
+.env
+*.sqlite3
+*.csv
+.DS_Store

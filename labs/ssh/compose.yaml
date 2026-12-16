@@ -1,0 +1,15 @@
+services:
+  sshbox:
+    build: .
+    networks:
+      - isolated
+
+  tester:
+    build: .
+    command: ["sleep", "infinity"]
+    networks:
+      - isolated
+
+networks:
+  isolated:
+    internal: true
